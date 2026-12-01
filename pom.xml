@@ -90,9 +90,9 @@
     <defaultGoal>compile clean package</defaultGoal>
     <plugins>
         <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-shade-plugin</artifactId>
-        <version>3.5.3</version>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.5.3</version>
             <executions>
                 <execution>
                     <phase>
@@ -107,16 +107,18 @@
                                 <include>org.jetbrains.kotlin:kotlin-stdlib-jdk8</include>
                                 <include>org.jetbrains.kotlin:kotlin-stdlib</include>
                                 <include>org.jetbrains.kotlin:kotlin-stdlib-common</include>
+                                <include>org.bstats:bstats-bukkit</include>
+                                <include>org.bstats:bstats-base</include>
                             </includes>
                         </artifactSet>
                         <relocations>
                             <relocation>
                                 <pattern>kotlin</pattern>
-                                <shadedPattern>dev.lazycat.shaded.kotlin</shadedPattern>
+                                <shadedPattern>dev.falllazy.lazychat.kotlin</shadedPattern>
                             </relocation>
                             <relocation>
                                 <pattern>org.bstats</pattern>
-                                <shadedPattern>dev.falllazy.plugin.bstats</shadedPattern>
+                                <shadedPattern>dev.falllazy.lazychat.bstats</shadedPattern>
                             </relocation>
                         </relocations>
                         <filters>
@@ -133,7 +135,7 @@
                     </configuration>
                 </execution>
             </executions>
-      </plugin>
+        </plugin>
         <plugin>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-maven-plugin</artifactId>
