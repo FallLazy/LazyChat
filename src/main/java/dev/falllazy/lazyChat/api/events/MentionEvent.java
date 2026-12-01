@@ -7,6 +7,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
+@SuppressWarnings("unused")
 public class MentionEvent extends Event implements Cancellable {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
@@ -22,6 +23,7 @@ public class MentionEvent extends Event implements Cancellable {
      * @param messageContent {@link Component} • Content of message.
      */
     public MentionEvent(Player messageAuthor, Player mentioned, Component messageContent) {
+        super(true);
         this.messageAuthor = messageAuthor;
         this.mentioned = mentioned;
         this.messageContent = messageContent;

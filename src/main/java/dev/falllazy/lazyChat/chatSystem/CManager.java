@@ -12,7 +12,6 @@ public class CManager {
     private final JavaPlugin plugin;
     private final Map<String, Chat> chats = new HashMap<>();
     private Chat defaultChat;
-    private boolean experimentalJson;
 
     public CManager(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -28,7 +27,7 @@ public class CManager {
             return;
         }
 
-        experimentalJson = config.getBoolean("options.experiments.jsonForChats", false);
+        boolean experimentalJson = config.getBoolean("options.experiments.jsonForChats", false);
 
         for (String key : chatsSection.getKeys(false)) {
             ConfigurationSection chatConfig = chatsSection.getConfigurationSection(key);
@@ -39,6 +38,7 @@ public class CManager {
             if (prefixObj instanceof String single) {
                 if (!single.isEmpty()) prefixes.add(single);
             } else if (prefixObj instanceof List) {
+                //noinspection unchecked
                 prefixes.addAll((List<String>) prefixObj);
             }
 
@@ -99,6 +99,4 @@ public class CManager {
     }
 
     public Chat getDefaultChat() { return defaultChat; }
-    public Map<String, Chat> getChats() { return Collections.unmodifiableMap(chats); }
-    public boolean isExperimentalJson() { return experimentalJson; }
 }

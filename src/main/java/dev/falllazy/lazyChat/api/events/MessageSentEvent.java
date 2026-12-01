@@ -7,6 +7,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
+@SuppressWarnings("unused")
 public class MessageSentEvent extends Event implements Cancellable {
     private static final HandlerList HANDLER_LIST = new HandlerList();
 
@@ -22,6 +23,7 @@ public class MessageSentEvent extends Event implements Cancellable {
      * @param messageContent {@link Component} • Content of message.
      */
     public MessageSentEvent(Player player, boolean isMuted, Component messageContent) {
+        super(true);
         this.player = player;
         this.isMuted = isMuted;
         this.messageContent = messageContent;
@@ -45,31 +47,15 @@ public class MessageSentEvent extends Event implements Cancellable {
         this.cancelled = b;
     }
 
-    /**
-     * Returns player that sent message
-     * @return {@link Player}
-     */
     public Player getPlayer() {
         return player;
     }
-    /**
-     * Returns "Is player muted?"
-     * @return boolean
-     */
     public boolean isMuted() {
         return isMuted;
     }
-    /**
-     * Returns message content
-     * @return {@link Component}
-     */
     public Component getMessageContent() {
         return messageContent;
     }
-    /**
-     * Returns message content but as String
-     * @return {@link String}
-     */
     public String getMessageStringContent() {
         return messageContent.toString();
     }
@@ -77,11 +63,9 @@ public class MessageSentEvent extends Event implements Cancellable {
     public void setPlayer(Player player) {
         this.player = player;
     }
-
     public void setMuted(boolean muted) {
         isMuted = muted;
     }
-
     public void setMessageContent(Component messageContent) {
         this.messageContent = messageContent;
     }
