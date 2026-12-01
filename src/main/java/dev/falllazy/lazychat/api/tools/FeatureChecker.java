@@ -9,6 +9,7 @@ public class FeatureChecker {
                         false,
                         FeatureChecker.class.getClassLoader()
                 );
+
                 return true;
             } catch (ClassNotFoundException e) {
                 return false;
