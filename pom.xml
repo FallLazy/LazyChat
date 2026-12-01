@@ -147,12 +147,6 @@
                     <goals>
                         <goal>compile</goal>
                     </goals>
-                    <configuration>
-                        <sourceDirs>
-                            <sourceDir>src/main/java</sourceDir>
-                            <sourceDir>target/generated-sources/annotations</sourceDir>
-                        </sourceDirs>
-                    </configuration>
                 </execution>
                 <execution>
                     <id>test-compile</id>
@@ -163,7 +157,7 @@
                 </execution>
             </executions>
             <configuration>
-                <jvmTarget>1.8</jvmTarget>
+                <jvmTarget>21</jvmTarget>
             </configuration>
         </plugin>
         <plugin>
