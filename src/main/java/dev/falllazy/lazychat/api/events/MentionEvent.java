@@ -23,7 +23,6 @@ public class MentionEvent extends Event implements Cancellable {
      * @param messageContent {@link Component} • Content of message.
      */
     public MentionEvent(Player messageAuthor, Player mentioned, Component messageContent) {
-        super(true);
         this.messageAuthor = messageAuthor;
         this.mentioned = mentioned;
         this.messageContent = messageContent;

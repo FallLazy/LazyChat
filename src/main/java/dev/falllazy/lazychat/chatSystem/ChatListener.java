@@ -75,7 +75,7 @@ public class ChatListener implements Listener {
     }
 
     @SuppressWarnings("PatternValidation")
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onAsyncChat(AsyncChatEvent event) {
         Player player = event.getPlayer();
 
@@ -194,6 +194,9 @@ public class ChatListener implements Listener {
                         if (mentionEvent.isCancelled()) continue;
                         if (!target.isOnline()) continue;
                         if (!recipientIds.contains(target.getUniqueId())) continue;
+                        if (target.equals(player)) {
+                            if (!plugin.getConfig().getBoolean("options.experiments.mentions.allow-to-self")) continue;
+                        }
                         target.sendActionBar(lang.getFormated("other.you-mentioned"));
                         Sound sound = Sound.sound(Key.key(soundKey), Sound.Source.UI, 1f, 2f);
                         target.playSound(sound);
