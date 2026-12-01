@@ -24,6 +24,7 @@ options:
     mentions:
       enabled: false
       sound: "entity.experience_orb.pickup"
+      allow-to-self: false # Allows to mention self in message
   # Deprecated functional of plugin
   deprecations:
     ymlForMute: false

@@ -4,7 +4,11 @@ public class FeatureChecker {
     public static class Bubble {
         public static boolean isSupported() {
             try {
-                Class.forName("import org.bukkit.entity.TextDisplay");
+                Class.forName(
+                        "org.bukkit.entity.TextDisplay",
+                        false,
+                        FeatureChecker.class.getClassLoader()
+                );
                 return true;
             } catch (ClassNotFoundException e) {
                 return false;

@@ -15,9 +15,9 @@ public class ChatBubbleCreateEvent extends Event implements Cancellable {
 
     private final LivingEntity owner;
     private boolean cancelled;
-    private Component messageContent;
-    private Location location;
-    private TextDisplay bubble;
+    private final Component messageContent;
+    private final Location location;
+    private final TextDisplay bubble;
 
     public ChatBubbleCreateEvent(LivingEntity owner, boolean cancelled, Component messageContent, Location location, TextDisplay bubble) {
         this.cancelled = cancelled;
@@ -53,23 +53,11 @@ public class ChatBubbleCreateEvent extends Event implements Cancellable {
         return messageContent;
     }
 
-    public void setMessageContent(Component messageContent) {
-        this.messageContent = messageContent;
-    }
-
     public Location getLocation() {
         return location;
     }
 
-    public void setLocation(Location location) {
-        this.location = location;
-    }
-
     public TextDisplay getBubble() {
         return bubble;
-    }
-
-    public void setBubble(TextDisplay bubble) {
-        this.bubble = bubble;
     }
 }

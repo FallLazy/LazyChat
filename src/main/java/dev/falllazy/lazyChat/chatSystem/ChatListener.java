@@ -203,13 +203,19 @@ public class ChatListener implements Listener {
         }
 
         if (chat.template().chatBubble().isEnabled()) {
-            if (plugin.getChatBubbleTools().hasBubbles(player.getUniqueId())) {
-                TextDisplay bubble = plugin.getChatBubbleTools().getBubble(player.getUniqueId());
-                plugin.getChatBubbleTools().destroyBubble(bubble);
-                createBubble(player, chat, mm, messageContent);
-            } else {
-                createBubble(player, chat, mm, messageContent);
-            }
+            Chat finalChat = chat;
+            String finalMessageContent = messageContent;
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!player.isOnline()) return;
+
+                if (plugin.getChatBubbleTools().hasBubbles(player.getUniqueId())) {
+                    TextDisplay bubble = plugin.getChatBubbleTools().getBubble(player.getUniqueId());
+                    plugin.getChatBubbleTools().destroyBubble(bubble);
+                    createBubble(player, finalChat, mm, finalMessageContent);
+                } else {
+                    createBubble(player, finalChat, mm, finalMessageContent);
+                }
+            });
         }
 
         if (plugin.getConfig().getBoolean("options.enable-logging", true)) {
@@ -236,7 +242,7 @@ public class ChatListener implements Listener {
         Bukkit.getScheduler().runTaskLater(plugin, task -> {
             TextDisplay bubble = plugin.getChatBubbleTools().getBubble(player.getUniqueId());
             plugin.getChatBubbleTools().destroyBubble(bubble);
-        }, (long) chat.template().chatBubble().getShowTime());
+        }, (long) (chat.template().chatBubble().getShowTime() * 20));
     }
 
     private Component itemTag(Player player) {
