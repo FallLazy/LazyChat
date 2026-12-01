@@ -70,7 +70,6 @@ public class ChatBubbleTools {
             e.setViewRange(0.5f);
         });
 
-        event.setBubble(spawned);
         Bukkit.getPluginManager().callEvent(event);
 
         if (event.isCancelled()) {

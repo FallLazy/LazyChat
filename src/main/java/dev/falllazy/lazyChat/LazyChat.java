@@ -14,7 +14,6 @@ import dev.falllazy.lazyChat.commands.muteCommand.MuteCommand;
 import dev.falllazy.lazyChat.commands.muteCommand.MuteCommandCompleter;
 import dev.falllazy.lazyChat.listeners.FormatListener;
 import org.bstats.bukkit.Metrics;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Objects;
