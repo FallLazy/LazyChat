@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
     <artifactId>lazychat</artifactId>
-    <version>2.11.0</version>
+    <version>2.12.0</version>
     <packaging>jar</packaging>
     <groupId>io.github.falllazy</groupId>
 
@@ -29,9 +29,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/falllazy/LazyChat-MC-plugin.git</connection>
-        <developerConnection>scm:git:https://github.com/falllazy/LazyChat-MC-plugin.git</developerConnection>
-        <url>https://github.com/falllazy/LazyChat-MC-plugin</url>
+        <connection>scm:git:https://github.com/FallLazy/LazyChat.git</connection>
+        <developerConnection>scm:git:https://github.com/FallLazy/LazyChat.git</developerConnection>
+        <url>https://github.com/FallLazy/LazyChat</url>
     </scm>
 
     <properties>
