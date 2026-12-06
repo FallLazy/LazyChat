@@ -27,9 +27,8 @@ public class BCCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(@NonNull CommandSender source, @NonNull Command command, @NonNull String label, String[] args) {
-        LanguageManager lang = plugin.getLang();
         if (!source.hasPermission("l-chat.broadcast")) {
-            source.sendMessage(lang.getFormated("other.not-enough-rights-cmd"));
+            source.sendMessage(LanguageManager.get("other.not-enough-rights-cmd"));
             return true;
         }
         double broadcastCooldown = plugin.getConfig().getDouble("options.broadcast-cooldown", 70.0);
@@ -38,7 +37,7 @@ public class BCCommand implements CommandExecutor {
             if (senderId != null) {
                 if (!plugin.getBroadcastCooldown().checkAndUpdate(senderId, broadcastCooldown)) {
                     double remaining = plugin.getBroadcastCooldown().getRemaining(senderId, broadcastCooldown);
-                    source.sendMessage(lang.getFormated("other.cooldown",
+                    source.sendMessage(LanguageManager.get("other.cooldown",
                             Placeholder.parsed("seconds", String.format("%.1f", remaining))
                     ));
                     return true;
@@ -46,20 +45,20 @@ public class BCCommand implements CommandExecutor {
             }
         }
         if (args.length == 0) {
-            source.sendMessage(lang.getFormated("broadcast.command.usage"));
+            source.sendMessage(LanguageManager.get("broadcast.command.usage"));
             return true;
         }
         UUID uuid = plugin.getServer().getPlayerUniqueId(source.getName());
         if (plugin.muteManager.isMuted(uuid)) {
-            source.sendMessage(lang.getFormated("mute.messages.you_muted"));
+            source.sendMessage(LanguageManager.get("mute.messages.you_muted"));
             return true;
         }
         String raw = String.join(" ", args);
 
         for (Player p : Bukkit.getOnlinePlayers()) {
-           p.sendMessage(lang.getFormated("broadcast.messages.new-broadcast",
+           p.sendMessage(LanguageManager.get("broadcast.messages.new-broadcast",
                    Placeholder.parsed("m", raw)));
-           p.sendMessage(lang.getFormated("broadcast.messages.broadcast-by",
+           p.sendMessage(LanguageManager.get("broadcast.messages.broadcast-by",
                    Placeholder.parsed("player", source.getName()),
                    Placeholder.parsed("prefix", prefix((Player) source)),
                    Placeholder.parsed("suffix", suffix((Player) source))

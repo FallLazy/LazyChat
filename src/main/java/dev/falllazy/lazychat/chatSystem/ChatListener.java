@@ -12,6 +12,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -32,11 +33,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.io.File;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -44,8 +41,9 @@ import java.util.stream.Collectors;
 public class ChatListener implements Listener {
     private final LazyChat plugin;
     private final CManager chatManager;
-    private final LanguageManager lang;
     private LuckPerms luckPerms = null;
+
+    private static boolean globalMute = false;
 
     private static final Pattern TAG_PATTERN = Pattern.compile("<(/?)([a-zA-Z0-9_\\-]+)(:[^>]*)?>");
     private static final Pattern GRADIENT_PATTERN = Pattern.compile("<(gradient|rainbow)(:[^>]*)?>", Pattern.CASE_INSENSITIVE);
@@ -61,7 +59,6 @@ public class ChatListener implements Listener {
     public ChatListener(LazyChat plugin, CManager chatManager) {
         this.plugin = plugin;
         this.chatManager = chatManager;
-        this.lang = plugin.getLang();
         if (plugin.getServer().getPluginManager().isPluginEnabled("LuckPerms")) {
             this.luckPerms = LuckPermsProvider.get();
         }
@@ -77,6 +74,10 @@ public class ChatListener implements Listener {
     @SuppressWarnings("PatternValidation")
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onAsyncChat(AsyncChatEvent event) {
+        if (globalMute) {
+            event.setCancelled(true);
+            return;
+        }
         Player player = event.getPlayer();
 
         MiniMessage mm = MiniMessage.miniMessage();
@@ -87,7 +88,7 @@ public class ChatListener implements Listener {
         MessageSentEvent messageSentEvent = new MessageSentEvent(player, false, originalMessage);
 
         if (plugin.muteManager.isMuted(player.getUniqueId())) {
-            player.sendMessage(lang.getFormated("mute.messages.you_muted"));
+            player.sendMessage(LanguageManager.get("mute.messages.you_muted"));
             event.setCancelled(true);
             messageSentEvent.setMuted(true);
             return;
@@ -102,7 +103,7 @@ public class ChatListener implements Listener {
         }
 
         if (!chat.canUse(player)) {
-            player.sendMessage(lang.getFormated("other.not-enough-rights"));
+            player.sendMessage(LanguageManager.get("other.not-enough-rights"));
             event.setCancelled(true);
             return;
         }
@@ -115,7 +116,7 @@ public class ChatListener implements Listener {
             }
         }
         if (messageContent.isEmpty()) {
-            player.sendMessage(lang.getFormated("other.CSEM"));
+            player.sendMessage(LanguageManager.get("other.CSEM"));
             event.setCancelled(true);
             return;
         }
@@ -125,12 +126,12 @@ public class ChatListener implements Listener {
             blacklist = getGlobalBlacklist();
         }
         if (!isMessageAllowed(player, messageContent, blacklist)) {
-            player.sendMessage(lang.getFormated("other.CUNT_cause_DNHP"));
+            player.sendMessage(LanguageManager.get("other.CUNT_cause_DNHP"));
             event.setCancelled(true);
             return;
         }
 
-        messageContent = banWordFilter(player, messageContent, event);
+        messageContent = banWordFilter(player, Pattern.quote(messageContent), event);
         if (event.isCancelled()) {
             return;
         }
@@ -151,7 +152,7 @@ public class ChatListener implements Listener {
         if (cooldownSec > 0) {
             if (!plugin.getChatCooldown().checkAndUpdate(player.getUniqueId(), cooldownSec)) {
                 double remaining = plugin.getChatCooldown().getRemaining(player.getUniqueId(), cooldownSec);
-                player.sendMessage(lang.getFormated("other.cooldown",
+                player.sendMessage(LanguageManager.get("other.cooldown",
                         Placeholder.parsed("seconds", String.format("%.1f", remaining))
                 ));
                 event.setCancelled(true);
@@ -197,7 +198,7 @@ public class ChatListener implements Listener {
                         if (target.equals(player)) {
                             if (!plugin.getConfig().getBoolean("options.experiments.mentions.allow-to-self")) continue;
                         }
-                        target.sendActionBar(lang.getFormated("other.you-mentioned"));
+                        target.sendActionBar(LanguageManager.get("other.you-mentioned"));
                         Sound sound = Sound.sound(Key.key(soundKey), Sound.Source.UI, 1f, 2f);
                         target.playSound(sound);
                     }
@@ -257,17 +258,22 @@ public class ChatListener implements Listener {
 
         ItemMeta meta = itemStack.getItemMeta();
 
-        Component name = meta.hasItemName() ? meta.itemName() : Component.text(itemStack.getType().name());
-        List<Component> lore = meta.hasLore() ? meta.lore() : List.of();
+        Component name = (meta != null && meta.hasItemName())
+                ? meta.itemName()
+                : Component.translatable(itemStack.translationKey());
 
-        assert lore != null;
-        Component hoverContent = Component.join(JoinConfiguration.newlines(), lore);
-
-        return Component.text("[")
+        Component result = Component.text("[")
                 .append(name)
                 .append(Component.text("]"))
                 .color(NamedTextColor.GRAY)
-                .hoverEvent(HoverEvent.showText(hoverContent));
+                .decoration(TextDecoration.ITALIC, false);
+
+        if (meta != null && meta.hasLore() && meta.lore() != null) {
+            Component hoverContent = Component.join(JoinConfiguration.newlines(), Objects.requireNonNull(meta.lore()));
+            result = result.hoverEvent(HoverEvent.showText(hoverContent));
+        }
+
+        return result;
     }
 
     private String applyMentions(String text, Set<Player> mentionedOut) {
@@ -365,19 +371,19 @@ public class ChatListener implements Listener {
 
         return switch (type) {
             case "replacement" -> {
-                String replacement = Matcher.quoteReplacement(lang.getRaw("other.ban-word-replacement"));
+                String replacement = Matcher.quoteReplacement(LanguageManager.getRaw("other.ban-word-replacement"));
                 yield banWords.pattern().matcher(message).replaceAll(replacement);
             }
             case "cancel" -> {
                 if (banWords.pattern().matcher(message).find()) {
                     event.setCancelled(true);
-                    if (sendMessage) player.sendMessage(lang.getFormated("other.banned-word"));
+                    if (sendMessage) player.sendMessage(LanguageManager.get("other.banned-word"));
                 }
                 yield message;
             }
             case "nothing" -> {
                 if (banWords.pattern().matcher(message).find() && sendMessage) {
-                    player.sendMessage(lang.getFormated("other.banned-word"));
+                    player.sendMessage(LanguageManager.get("other.banned-word"));
                 }
                 yield message;
             }
@@ -419,4 +425,12 @@ public class ChatListener implements Listener {
         return suffix != null ? suffix : "";
     }
 
+    // ›— public functions
+
+    public static void setGlobalMute(boolean muted) {
+        globalMute = muted;
+    }
+    public static boolean isGlobalMute() {
+        return globalMute;
+    }
 }

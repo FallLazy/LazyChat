@@ -13,13 +13,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 public class LanguageManager {
-    private final Map<String, FileConfiguration> languages = new HashMap<>();
-    private final MiniMessage mm = MiniMessage.miniMessage();
-    private final FileConfiguration lang;
+    private static final Map<String, FileConfiguration> languages = new HashMap<>();
+    private static final MiniMessage mm = MiniMessage.miniMessage();
+    private static FileConfiguration lang;
     public LanguageManager(JavaPlugin plugin) {
         String defaultLang = plugin.getConfig().getString("options.language", "English");
         loadLanguages(plugin);
-        this.lang = languages.get(defaultLang);
+        lang = languages.get(defaultLang);
     }
     public void loadLanguages(JavaPlugin plugin) {
         File dir = new File(plugin.getDataFolder(), "lang");
@@ -33,14 +33,14 @@ public class LanguageManager {
         }
     }
 
-    public String getRaw(String path) {
+    public static String getRaw(String path) {
         @NotNull String raw = Objects.requireNonNull(lang.getString(path));
         return raw;
     }
-    public Component getFormated(@NotNull String path) {
+    public static Component get(@NotNull String path) {
         return mm.deserialize(getRaw(path));
     }
-    public Component getFormated(@NotNull String path, final TagResolver... resolvers) {
+    public static Component get(@NotNull String path, final TagResolver... resolvers) {
         return mm.deserialize(getRaw(path), TagResolver.resolver(resolvers));
     }
 }

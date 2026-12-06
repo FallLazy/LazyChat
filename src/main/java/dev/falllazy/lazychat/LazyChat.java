@@ -6,17 +6,22 @@ import dev.falllazy.lazychat.autoMessages.AutoMessages;
 import dev.falllazy.lazychat.chatSystem.CManager;
 import dev.falllazy.lazychat.chatSystem.ChatListener;
 import dev.falllazy.lazychat.chatSystem.CooldownThings;
+import dev.falllazy.lazychat.commands.brigadier.*;
 import dev.falllazy.lazychat.language.LanguageManager;
 import dev.falllazy.lazychat.mute.MuteManager;
-import dev.falllazy.lazychat.commands.BCCommand;
-import dev.falllazy.lazychat.commands.LCCommandKt;
-import dev.falllazy.lazychat.commands.muteCommand.MuteCommand;
-import dev.falllazy.lazychat.commands.muteCommand.MuteCommandCompleter;
+import dev.falllazy.lazychat.commands.*;
+import dev.falllazy.lazychat.commands.muteCommand.*;
 import dev.falllazy.lazychat.listeners.FormatListener;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bstats.bukkit.Metrics;
+import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.Objects;
+import java.util.List;
+import java.util.Map;
 
 @SuppressWarnings(value = "UnstableApiUsage")
 public final class LazyChat extends JavaPlugin {
@@ -31,6 +36,15 @@ public final class LazyChat extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        Bukkit.getScheduler().runTask(this, () -> {
+            Map<String, Command> knownCommands = Bukkit.getCommandMap().getKnownCommands();
+            knownCommands.remove("minecraft:msg");
+            knownCommands.remove("minecraft:tell");
+            knownCommands.remove("minecraft:w");
+
+            Bukkit.getOnlinePlayers().forEach(Player::updateCommands);
+        });
+
         if (!FeatureChecker.Bubble.isSupported()) {
             getLogger().severe("Chat bubbles cannot be used because it's not supported on your server!");
         }
@@ -62,11 +76,7 @@ public final class LazyChat extends JavaPlugin {
         autoMessages = new AutoMessages(this);
 
         // commands init
-        Objects.requireNonNull(getCommand("lazychat")).setExecutor(new LCCommandKt(this));
-        Objects.requireNonNull(getCommand("lazychat")).setTabCompleter(new LCCommandKt(this));
-        Objects.requireNonNull(getCommand("lbroadcast")).setExecutor(new BCCommand(this));
-        Objects.requireNonNull(getCommand("l-mute")).setExecutor(new MuteCommand(this));
-        Objects.requireNonNull(getCommand("l-mute")).setTabCompleter(new MuteCommandCompleter());
+        initCmd();
 
         // listeners
         getServer().getPluginManager().registerEvents(new FormatListener(), this);
@@ -101,6 +111,28 @@ public final class LazyChat extends JavaPlugin {
     }
     public ChatBubbleTools getChatBubbleTools() {
         return chatBubbleTools;
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    private void initCmd() {
+        getCommand("lazychat").setExecutor(new LCCommandKt(this));
+        getCommand("lazychat").setTabCompleter(new LCCommandKt(this));
+        getCommand("lbroadcast").setExecutor(new BCCommand(this));
+        getCommand("l-mute").setExecutor(new MuteCommand(this));
+        getCommand("l-mute").setTabCompleter(new MuteCommandCompleter());
+
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, e -> {
+            Commands registrar = e.registrar();
+            registrar.register(GlobalMuteCommand.createCommand());
+            registrar.register(
+                    DirectMessagesCommand.createCommand(),
+                    List.of(
+                            "tell",
+                            "w"
+                    )
+            );
+            registrar.register(MiniTitleCommand.createCommand());
+        });
     }
 
     private void saveFiles() {

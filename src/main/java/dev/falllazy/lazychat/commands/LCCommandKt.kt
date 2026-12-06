@@ -28,10 +28,10 @@ class LCCommandKt(private val plugin: LazyChat) : CommandExecutor, TabCompleter 
         when (act){
             "reload" -> {
                 if (!sender.hasPermission("l-chat.reload")) {
-                    sender.sendMessage(lang.getFormated("lazychat.messages.cannot_use"))
+                    sender.sendMessage(LanguageManager.get("lazychat.messages.cannot_use"))
                     return true
                 }
-                sender.sendMessage(lang.getFormated("lazychat.messages.reload.reloading"))
+                sender.sendMessage(LanguageManager.get("lazychat.messages.reload.reloading"))
                 try {
                     plugin.reloadConfig()
                     lang.loadLanguages(plugin)
@@ -39,26 +39,26 @@ class LCCommandKt(private val plugin: LazyChat) : CommandExecutor, TabCompleter 
                     plugin.muteManager.reload()
                     plugin.autoMessages.load()
 
-                    sender.sendMessage(lang.getFormated("lazychat.messages.reload.success"))
+                    sender.sendMessage(LanguageManager.get("lazychat.messages.reload.success"))
                     plugin.logger.info("Successfully reloaded plugin")
                 } catch (e: Exception ) {
-                    sender.sendMessage(lang.getFormated("lazychat.messages.reload.error",
+                    sender.sendMessage(LanguageManager.get("lazychat.messages.reload.error",
                         Placeholder.parsed("e_message", e.message ?: "Unknown error")
                     ))
                     plugin.logger.severe("While plugin reloads, plugin was meets error - " + e.message)
                 }
             }
-            "info" -> sender.sendMessage(lang.getFormated("lazychat.messages.info"))
+            "info" -> sender.sendMessage(LanguageManager.get("lazychat.messages.info"))
             "clear" -> {
                 for (player in Bukkit.getOnlinePlayers()) {
                     for (i in 0..199) {
                         player.sendMessage(Component.empty())
                     }
                 }
-                sender.sendMessage(lang.getFormated("lazychat.messages.cleared"))
+                sender.sendMessage(LanguageManager.get("lazychat.messages.cleared"))
             }
             else -> {
-                sender.sendMessage(lang.getFormated("lazychat.messages.usage"))
+                sender.sendMessage(LanguageManager.get("lazychat.messages.usage"))
             }
         }
 

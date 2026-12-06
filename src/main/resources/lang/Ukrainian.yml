@@ -10,6 +10,9 @@ mute:
     usage: "<gold>Використання - /lc-mute <mute/unmute> <ім'я_гравця> <час_муту>(m/h/d) <причина> (але може бути і пустим)"
     set_time: "Ви повинні вказати час — «10 h», «1 m» і т.д. h — години, m — хвилини, d — дні."
     unknown_format: "Ви використовуєте невідомий формат часу. Використовуйте «10 m», де m — хвилини."
+    global:
+      enabled: "<gold>Загальний мут тепер увімкнен. Тепер, ніхто не зможе відправляти ні одного повідомлення "
+      disabled: "<gold>Загальний мут тепер вимкнен. Тепер усі можуть відправляти повідомлення"
   messages:
     muted: "<red><player> було замучено на <time> з причини: <reason>"
     yj_muted: "<red>Ви були замучені на <time> адміном <admin> з причини: <reason>!"
@@ -23,8 +26,8 @@ lazychat:
     usage: "<gold>Використання - /lc <reload>, <info> або <clear>."
     info:
       - "<color:#70c4ff>Lazy-плагін \"LazyChat\"</color><newline>"
-      - "<color:#70c4ff>Автор плагіна - LazyCato0o</color> (<click:open_url:'https://ru.namemc.com/profile/LazyCato0o.1'>NameMC</click>)<newline>"
-      - "<color:#70c4ff>Доступний на</color> <click:open_url:'https://github.com/LazyCat0/LazyChat-MC-plugin'><color:#e761ff>Github</color></click>, <click:open_url:'https://www.spigotmc.org/resources/lazychat.130059/'><color:#fff757>SpigotMC</color></click>.<newline>"
+      - "<color:#70c4ff>Автор плагіна - FallLazy</color> (<click:open_url:'https://ru.namemc.com/profile/FallLazy.1'>NameMC</click>)<newline>"
+      - "<color:#70c4ff>Доступний на</color> <click:open_url:'https://github.com/FallLazy/LazyChatn'><color:#e761ff>Github</color></click>, <click:open_url:'https://www.spigotmc.org/resources/lazychat.130059/'><color:#fff757>SpigotMC</color></click>.<newline>"
     reload:
       reloading: "<gold>Перезавантаження...."
       success: "<green>LazyChat успешно перезавантажено!</green>"
