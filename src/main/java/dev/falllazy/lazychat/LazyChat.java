@@ -23,7 +23,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.List;
 import java.util.Map;
 
-@SuppressWarnings(value = "UnstableApiUsage")
 public final class LazyChat extends JavaPlugin {
     public String currentVersion = this.getPluginMeta().getVersion().toLowerCase();
     public MuteManager muteManager;
@@ -132,6 +131,7 @@ public final class LazyChat extends JavaPlugin {
                     )
             );
             registrar.register(MiniTitleCommand.createCommand());
+            registrar.register(FormatBookCommand.createCommand());
         });
     }
 

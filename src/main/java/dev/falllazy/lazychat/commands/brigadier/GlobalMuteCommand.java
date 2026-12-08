@@ -11,13 +11,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 
 public class GlobalMuteCommand {
-
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
         return Commands.literal("global-mute")
                 .requires(src -> src.getSender().hasPermission("l-chat.global-mute"))
                 .executes(GlobalMuteCommand::execute)
                 .build();
     }
+    @SuppressWarnings("UnstableApiUsage")
     private static int execute(CommandContext<CommandSourceStack> ctx) {
         CommandSender sender = ctx.getSource().getSender();
 

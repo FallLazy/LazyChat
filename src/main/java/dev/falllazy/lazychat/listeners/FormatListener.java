@@ -15,7 +15,7 @@ public class FormatListener implements Listener {
     public void onSignChange(SignChangeEvent event) {
         Player player = event.getPlayer();
 
-        if (!player.hasPermission("l-chat.advance_format")) {
+        if (!player.hasPermission("l-chat.advance_format") || !player.hasPermission("l-chat.format-sign")) {
             return;
         }
 

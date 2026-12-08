@@ -8,3 +8,5 @@
 * MiniTitle command: Literal Title command but with Minimessage instead of JSON. Created as NOT replace of command to not broke maps etc.
 # Little fixes:
 * A little changed `<item>` tag
+# Changes:
+Now LazyChat was building for 1.21.8. That means about on newer version of API plugin may have some bugs, so report it in issues!

@@ -13,10 +13,12 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
 import java.util.Objects;
 
+@SuppressWarnings("UnstableApiUsage")
 public class MuteCommand implements CommandExecutor {
     private final MuteManager muteManager;
     private long parseTime(long amount, String unit) {
@@ -33,7 +35,7 @@ public class MuteCommand implements CommandExecutor {
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String @NonNull [] args) {
         if (!(sender instanceof Player)) return true;
         if (args.length < 2) {
             sender.sendMessage(LanguageManager.get("mute.command.usage"));

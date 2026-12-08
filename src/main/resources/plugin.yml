@@ -27,6 +27,12 @@ permissions:
   l-chat.full-format-use:
     description: Allows to use all features of MiniMessage formatting
     default: op
+  l-chat.format-book:
+    description: Allows to format book with MiniMessage via command
+    default: op
+  l-chat.format-sign:
+    description: Allows to use MiniMessage on signs
+    default: op
   l-chat.mini-title:
     description: Allows to use mini-title command
     default: op

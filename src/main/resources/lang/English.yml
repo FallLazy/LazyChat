@@ -35,6 +35,19 @@ lazychat:
       error: "<red>LazyChat meet error(s) while reloading - <e_message>"
     cleared: "<green>All messages in chat are cleared!"
 
+books-format:
+  dialog:
+    are-u-sure: "<red><b>Are you sure?"
+    about: "If you will format your book, it will be NOT available to change after doing it!<newline>Make sure about you got copy of your book. If you sure, press button. Else, close that dialog"
+  messages:
+    are-u-sure: "<red><b>Are you sure?"
+    about: "<gray>If you will format your book, it will be <red>NOT available</red> to change after doing it!<newline>Make sure about you got copy of your book.<newline>If you sure, press the sure button, else ignore it"
+  buttons:
+    sure: "<gold>Sure"
+  command:
+    hold-not-right-item: "<red>You need to hold in your main hand writable book!"
+    success: "<green>Successfully formated your book!"
+
 other:
   ofp: "<red>Only for players <i>(or admins)</i>!"
   CUNT_cause_DNHP: "<red>You cannot use some tags because you do not have enough rights!"

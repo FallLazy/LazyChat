@@ -23,7 +23,6 @@ import java.util.UUID;
 public class MiniTitleCommand {
     private static final MiniMessage mm = MiniMessage.miniMessage();
 
-    // Буферы привязаны к UUID целевых игроков
     private static final Map<UUID, Component> playerSubtitles = new HashMap<>();
     private static final Map<UUID, Title.Times> playerTimes = new HashMap<>();
 
