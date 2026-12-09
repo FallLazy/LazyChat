@@ -17,6 +17,7 @@ import org.jspecify.annotations.NonNull;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
+// Deprecated since 2.12.0. Will be replaced with brigadier command
 public class BCCommand implements CommandExecutor {
     private final LazyChat plugin;
     private LuckPerms lp;
@@ -26,7 +27,7 @@ public class BCCommand implements CommandExecutor {
     }
 
     @Override
-    public boolean onCommand(@NonNull CommandSender source, @NonNull Command command, @NonNull String label, String[] args) {
+    public boolean onCommand(@NonNull CommandSender source, @NonNull Command command, @NonNull String label, String @NonNull [] args) {
         if (!source.hasPermission("l-chat.broadcast")) {
             source.sendMessage(LanguageManager.get("other.not-enough-rights-cmd"));
             return true;

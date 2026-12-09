@@ -18,6 +18,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Arrays;
 import java.util.Objects;
 
+// Deprecated since 2.12.0. Will be replaced with brigadier command
 @SuppressWarnings("UnstableApiUsage")
 public class MuteCommand implements CommandExecutor {
     private final MuteManager muteManager;

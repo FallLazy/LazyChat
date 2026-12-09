@@ -10,6 +10,7 @@ import org.bukkit.command.CommandExecutor
 import org.bukkit.command.CommandSender
 import org.bukkit.command.TabCompleter
 
+// Deprecated since 2.12.0. Will be replaced with brigadier command
 @Suppress("unused")
 class LCCommandKt(private val plugin: LazyChat) : CommandExecutor, TabCompleter {
 
