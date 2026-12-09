@@ -31,6 +31,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("UnstableApiUsage")
 public class FormatBookCommand {
     private static final MiniMessage mm = MiniMessage.miniMessage();
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
@@ -98,7 +99,7 @@ public class FormatBookCommand {
         player.showDialog(sureDialog);
         return 1;
     }
-    @SuppressWarnings("UnstableApiUsage")
+   
     private static int executeForce(CommandContext<CommandSourceStack> ctx) {
         if (!(ctx.getSource().getSender() instanceof Player player)) return 0;
 
