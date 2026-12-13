@@ -6,6 +6,10 @@ broadcast:
     broadcast-by: "<gold>Оголошення від <reset><prefix> <player> <suffix>"
 
 mute:
+  tooltip:
+   target: "<gold>Той, кому закриють рота"
+   time: "<gold>Час, на котрий людина замовчить"
+   reason: "<gold>Причина, з якої людина втратить право говорити<newline><gray>ОПЦІОНАЛЬНО</gray>"
   command:
     usage: "<gold>Використання - /lc-mute <mute/unmute> <ім'я_гравця> <час_муту>(m/h/d) <причина> (але може бути і пустим)"
     set_time: "Ви повинні вказати час — «10 h», «1 m» і т.д. h — години, m — хвилини, d — дні."
@@ -21,8 +25,11 @@ mute:
     yj_unmuted: "<green>Вас розмучено!</green>"
 
 lazychat:
+  tooltip:
+    info: "<gold>Відправляє інформацію про плагін і про автора"
+    reload: "<gold>Перезавантажує плагін"
+    clear: "<gold>Очищає чат"
   messages:
-    cannot_use: "<red>Ви <i>не можете</i> використовувати цю команду!"
     usage: "<gold>Використання - /lc <reload>, <info> або <clear>."
     info:
       - "<color:#70c4ff>Lazy-плагін \"LazyChat\"</color><newline>"

@@ -1,5 +1,7 @@
 package dev.falllazy.lazychat.language;
 
+import com.mojang.brigadier.Message;
+import io.papermc.paper.command.brigadier.MessageComponentSerializer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -12,6 +14,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+@SuppressWarnings("unused")
 public class LanguageManager {
     private static final Map<String, FileConfiguration> languages = new HashMap<>();
     private static final MiniMessage mm = MiniMessage.miniMessage();
@@ -42,6 +45,12 @@ public class LanguageManager {
     }
     public static Component get(@NotNull String path, final TagResolver... resolvers) {
         return mm.deserialize(getRaw(path), TagResolver.resolver(resolvers));
+    }
+    public static Message getMessage(@NotNull String path) {
+        return MessageComponentSerializer.message().serialize(get(path));
+    }
+    public static Message getMessage(@NotNull String path, final TagResolver... resolvers) {
+        return MessageComponentSerializer.message().serialize(get(path, resolvers));
     }
 }
 // by LazyCato0o

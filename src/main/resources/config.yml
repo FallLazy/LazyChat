@@ -1,4 +1,4 @@
-config-version: 7
+config-version: 8
 
 #  @      @@@  @@@@@ @   @  @@@  @   @  @@@  @@@@@            @   @  @@@  @@@@  @@@@@ @@@@  @   @
 #  @     @   @    @   @ @  @     @   @ @   @   @              @@ @@ @   @ @   @ @     @   @ @@  @
@@ -7,12 +7,13 @@ config-version: 7
 #  @@@@@ @   @ @@@@@   @    @@@  @   @ @   @   @              @   @  @@@  @@@@  @@@@@ @   @ @   @
 
 options:
-  language: English # Available: English, Russian, Ukrainian
-  enable-logging: true # Enables logging to console.
+  language: English # Available: English, Russian, Ukrainian.
+  enable-logging: true # Enables chat logging to console.
+  enable-dm-logging: true # Enables Direct messages logging to console.
   default: local # Chat that will be used by default
   save-internal-chats: true # Saves internal chats (or in other words chats, that included inside plugin).
-  broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts
-  chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown
+  broadcast-cooldown: 70 # Cooldown in seconds. Used for guys cannot to spam with broadcasts.
+  chat-default-cooldown: 1 # Cooldown in seconds. Needed for remove spam. But, in every internal chat (global.yml etc.) uses their own cooldown.
 
   ban-words:
     type: replacement # There three settings of this option. replacement — replaces word in message to >-< (can be configured in language file); cancel — cancels send of message; nothing — literally do nothing

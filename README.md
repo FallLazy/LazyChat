@@ -3,10 +3,20 @@
 [![LazyChat](https://api.mcbanners.com/banner/resource/hangar/LazyChat/banner.png?background__template=PURPLE_TAUPE)](https://hangar.papermc.io/FallLazy/LazyChat)
 [![LazyChat](https://api.mcbanners.com/banner/resource/modrinth/lazychat/banner.png?background__template=MALACHITE_GREEN)](https://modrinth.com/plugin/lazychat)
 
-LazyChat - It's a Chat system, that adds MiniMessage to chat, broadcasts and signs.  
-And... it has a lot of things, that can be configured.
+LazyChat - Lightweight chat system with easy configuration and [MiniMessage](https://webui.advntr.dev/)
 
-[Documentation of plugin](https://falllazy.github.io/LazyChat_docs/) (ukr is outdated)
+[Documentation of plugin](https://falllazy.github.io/LazyChat_docs/) (ukr is outdated. [More info at that issue](https://github.com/FallLazy/LazyChat/issues/3))
+
+## Features:
+* Minimessage formatting
+* Chat-template system
+* Auto-messages
+* Broadcasts
+* Direct messages with [MiniMessage](https://webui.advntr.dev/) (and `/reply` command)
+* Mutes
+* Titles with [MiniMessage](https://webui.advntr.dev/)
+
+### Want to know more? Check the [Roadmap](/ROADMAP.md)
 
 ## For developers
 
@@ -51,3 +61,13 @@ Add the dependency to your project
 </dependency>
 ```
 
+
+## Contact with me:
+Telegram:
+```text
+t.me/ImSooLazy
+```
+Discord:
+```text
+imlazylikeacat
+```

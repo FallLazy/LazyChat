@@ -10,17 +10,13 @@ import dev.falllazy.lazychat.commands.brigadier.*;
 import dev.falllazy.lazychat.language.LanguageManager;
 import dev.falllazy.lazychat.mute.MuteManager;
 import dev.falllazy.lazychat.commands.*;
-import dev.falllazy.lazychat.commands.muteCommand.*;
 import dev.falllazy.lazychat.listeners.FormatListener;
-import io.papermc.paper.command.brigadier.Commands;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.List;
 import java.util.Map;
 
 public final class LazyChat extends JavaPlugin {
@@ -33,8 +29,16 @@ public final class LazyChat extends JavaPlugin {
     private AutoMessages autoMessages;
     private ChatBubbleTools chatBubbleTools;
 
+    public boolean isPatchAvailable = false;
+
     @Override
     public void onEnable() {
+        int currentJava = Runtime.version().feature();
+
+        if (currentJava < 17) {
+            throw new RuntimeException("LazyChat requires java 17 or newer!");
+        }
+
         Bukkit.getScheduler().runTask(this, () -> {
             Map<String, Command> knownCommands = Bukkit.getCommandMap().getKnownCommands();
             knownCommands.remove("minecraft:msg");
@@ -48,23 +52,32 @@ public final class LazyChat extends JavaPlugin {
             getLogger().severe("Chat bubbles cannot be used because it's not supported on your server!");
         }
 
+        InitUtil initUtil = new InitUtil(this);
+
         chatBubbleTools = new ChatBubbleTools(this);
         saveDefaultConfig();
         sendLog();
-        saveFiles();
+        initUtil.saveFiles();
         //version
         new Checker(this).getLatestVersion(latest -> {
-            if (currentVersion.equalsIgnoreCase(latest)) {
-                getLogger().info("You're using actual version.");
-            }
-            else {
-                getLogger().warning("Wait, you not updated a lot!");
-                getLogger().warning("Current version: " + currentVersion);
-                getLogger().warning("New version: " + latest);
-                getLogger().warning("Download: https://modrinth.com/plugin/lazychat/versions/" + latest);
+            switch (Checker.getUpdateType(currentVersion, latest)) {
+                case NONE -> getLogger().info("You're using actual version: " + currentVersion);
+                case PATCH -> {
+                    getLogger().warning("There's an patch (fix) for plugin: " + currentVersion + " -> " + latest);
+                    getLogger().warning("Download fix: https://modrinth.com/plugin/lazychat/versions/" + latest);
+                    isPatchAvailable = true;
+                }
+                case MINOR -> {
+                    getLogger().warning("There's new update with new features: " + currentVersion + " -> " + latest);
+                    getLogger().warning("Download update: https://modrinth.com/plugin/lazychat/versions/" + latest);
+                }
+                case MAJOR -> {
+                    getLogger().warning("There's new BIG update with new features: " + currentVersion + " -> " + latest);
+                    getLogger().warning("Download update: https://modrinth.com/plugin/lazychat/versions/" + latest);
+                }
             }
         });
-        convertConfig();
+        initUtil.convertConfig();
         //language
         lang = new LanguageManager(this);
         // Mute :P
@@ -74,8 +87,11 @@ public final class LazyChat extends JavaPlugin {
         // Auto messages
         autoMessages = new AutoMessages(this);
 
+        // Permission
+        initUtil.initPermissions();
+
         // commands init
-        initCmd();
+        initUtil.initCmd();
 
         // listeners
         getServer().getPluginManager().registerEvents(new FormatListener(), this);
@@ -110,74 +126,6 @@ public final class LazyChat extends JavaPlugin {
     }
     public ChatBubbleTools getChatBubbleTools() {
         return chatBubbleTools;
-    }
-
-    @SuppressWarnings("DataFlowIssue")
-    private void initCmd() {
-        getCommand("lazychat").setExecutor(new LCCommandKt(this));
-        getCommand("lazychat").setTabCompleter(new LCCommandKt(this));
-        getCommand("lbroadcast").setExecutor(new BCCommand(this));
-        getCommand("l-mute").setExecutor(new MuteCommand(this));
-        getCommand("l-mute").setTabCompleter(new MuteCommandCompleter());
-
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, e -> {
-            Commands registrar = e.registrar();
-            registrar.register(GlobalMuteCommand.createCommand());
-            registrar.register(
-                    DirectMessagesCommand.createCommand(),
-                    List.of(
-                            "tell",
-                            "w"
-                    )
-            );
-            registrar.register(MiniTitleCommand.createCommand());
-            registrar.register(FormatBookCommand.createCommand());
-        });
-    }
-
-    private void saveFiles() {
-        saveResource("lang/English.yml", true);
-        saveResource("lang/Russian.yml", true);
-        saveResource("lang/Ukrainian.yml", true);
-        saveResource("data/ban-words.yml", false);
-        if (getConfig().getBoolean("options.save-internal-chats")) {
-            saveResource("templates/admin.yml", false);
-            saveResource("templates/business.json", false);
-            saveResource("templates/global.yml", false);
-            saveResource("templates/local.yml", false);
-            saveResource("templates/whisper.yml", false);
-        }
-    }
-    private void convertConfig() {
-        if (!getConfig().contains("config-version") || getConfig().getInt("config-version") < 5) {
-            getLogger().severe("Unknown config version or not supported. Deleting it and creating default");
-
-            saveResource("config.yml", true);
-            reloadConfig();
-            return;
-        }
-
-        int currentVersion = getConfig().getInt("config-version");
-
-        if (currentVersion < 7) {
-            getLogger().warning("Config version is lower than 7. Converting it");
-
-            boolean databaseForMutes = getConfig().getBoolean("options.experiments.databasesForMutes");
-            boolean mentionsEnabled = getConfig().getBoolean("options.experiments.mentions");
-
-            getConfig().set("config-version", 7);
-            getConfig().set("options.deprecations.ymlForMute", !databaseForMutes);
-            getConfig().set("options.experiments.databasesForMutes", null);
-            getConfig().set("options.experiments.mentions.enabled", mentionsEnabled);
-
-            getConfig().options().copyDefaults(true);
-
-            saveConfig();
-            getLogger().info("Converted!");
-        }
-        else if (currentVersion == 7) {
-            getLogger().info("Config version is actual!");
-        }
     }
 
     private void sendLog() {

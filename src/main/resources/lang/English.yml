@@ -6,6 +6,10 @@ broadcast:
     broadcast-by: "<gold>Broadcast by <reset><prefix> <player> <suffix>"
 
 mute:
+  tooltip:
+    target: "<gold>Person, that will be muted"
+    time: "<gold>Time, for what target will be muted"
+    reason: "<gold>Reason, by that target was muted<newline><gray>OPTIONAL</gray>"
   command:
     usage: "<gold>Usage - /lc-mute <mute/unmute> <player_name> <time_for_mute>(m/h/d) <reason> (but can be empty)"
     set_time: "You must set time - \"10 h\", \"1 m\" and by this way. h - hours, m - minutes, d - days."
@@ -22,8 +26,11 @@ mute:
 
 
 lazychat:
+  tooltip:
+    info: "<gold>Sends information about plugin and author"
+    reload: "<gold>Reloads the plugin"
+    clear: "<gold>Clears chat"
   messages:
-    cannot_use: "<red>You <i>cannot</i> use this command!"
     usage: "<gold>Usage - /lc <reload>, <info> or <clear>."
     info:
       - "<color:#70c4ff>Lazy-Plugin \"LazyChat\"</color><newline>"
