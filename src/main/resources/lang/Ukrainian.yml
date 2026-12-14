@@ -6,31 +6,56 @@ broadcast:
     broadcast-by: "<gold>Оголошення від <reset><prefix> <player> <suffix>"
 
 mute:
+  tooltip:
+   target: "<gold>Той, кому закриють рота"
+   time: "<gold>Час, на котрий людина замовчить"
+   reason: "<gold>Причина, з якої людина втратить право говорити<newline><gray>ОПЦІОНАЛЬНО</gray>"
   command:
     usage: "<gold>Використання - /lc-mute <mute/unmute> <ім'я_гравця> <час_муту>(m/h/d) <причина> (але може бути і пустим)"
     set_time: "Ви повинні вказати час — «10 h», «1 m» і т.д. h — години, m — хвилини, d — дні."
     unknown_format: "Ви використовуєте невідомий формат часу. Використовуйте «10 m», де m — хвилини."
+    global:
+      enabled: "<gold>Загальний мут тепер увімкнен. Тепер, ніхто не зможе відправляти ні одного повідомлення "
+      disabled: "<gold>Загальний мут тепер вимкнен. Тепер усі можуть відправляти повідомлення"
   messages:
-    muted: "<red><player> було замучено на <time> з причини: <reason>"
-    yj_muted: "<red>Ви були замучені на <time> адміном <admin> з причини: <reason>!"
+    muted: "<red><player> було замучено на <time> з причини: <reset><reason>"
+    yj_muted: "<red>Ви були замучені на <time> адміном <admin> з причини: <reset><reason>!"
     you_muted: "<red>Вас замучено!"
     unmuted: "<green><player> був розмучений!"
     yj_unmuted: "<green>Вас розмучено!</green>"
+    not_muted: "<red><player> Не заткнутий!"
+
 
 lazychat:
+  tooltip:
+    info: "<gold>Відправляє інформацію про плагін і про автора"
+    reload: "<gold>Перезавантажує плагін"
+    clear: "<gold>Очищає чат"
   messages:
-    cannot_use: "<red>Ви <i>не можете</i> використовувати цю команду!"
     usage: "<gold>Використання - /lc <reload>, <info> або <clear>."
     info:
       - "<color:#70c4ff>Lazy-плагін \"LazyChat\"</color><newline>"
-      - "<color:#70c4ff>Автор плагіна - LazyCato0o</color> (<click:open_url:'https://ru.namemc.com/profile/LazyCato0o.1'>NameMC</click>)<newline>"
-      - "<color:#70c4ff>Доступний на</color> <click:open_url:'https://github.com/LazyCat0/LazyChat-MC-plugin'><color:#e761ff>Github</color></click>, <click:open_url:'https://www.spigotmc.org/resources/lazychat.130059/'><color:#fff757>SpigotMC</color></click>.<newline>"
+      - "<color:#70c4ff>Автор плагіна - FallLazy</color> (<click:open_url:'https://ru.namemc.com/profile/FallLazy.1'>NameMC</click>)<newline>"
+      - "<color:#70c4ff>Доступний на</color> <click:open_url:'https://github.com/FallLazy/LazyChatn'><color:#e761ff>Github</color></click>, <click:open_url:'https://www.spigotmc.org/resources/lazychat.130059/'><color:#fff757>SpigotMC</color></click>.<newline>"
     reload:
       reloading: "<gold>Перезавантаження...."
       success: "<green>LazyChat успешно перезавантажено!</green>"
       error: "<red>Помилка при перезавантаженні LazyChat - <e_message>"
     cleared: "<green>Всі повідомлення в чаті очищені!"
 
+
+books-format:
+  dialog:
+    are-u-sure: "<red><b>Выи впевнені?"
+    about: "Якщо ви відформатуєте вашу книгу, вона буде <red>НЕДОСТУПНА</red> до редагування після дії!<newline>Переконайтеся, що ви створили копію книги. Якщо ви впевнені, натисніть кнопку. Інакше закрийте цей діалог"
+  messages:
+    are-u-sure: "<red><b>Ви впевнені?"
+    about: "<gray>Якщо ви відформатуєте вашу книгу, вона буде <red>НЕДОСТУПНА</red> до редагування після дії!<newline>Переконайтеся, що ви створили копію книги. Якщо ви впевнені, натисніть кнопку в чаті. Інакше, ігноруйте її"
+  buttons:
+   sure: "<gold>Впевнений(а)"
+  command:
+    hold-not-right-item: "<red>Якщо треба тримати в основній руці КНИГУ І ПЕРО!"
+    success: "<green>Успішно відформатували вашу книгу!"
 
 other:
   ofp: "<red>Тільки для гравців <i>(або адмінів)</i>!"

@@ -6,30 +6,55 @@ broadcast:
     broadcast-by: "<gold>Broadcast by <reset><prefix> <player> <suffix>"
 
 mute:
+  tooltip:
+    target: "<gold>Person, that will be muted"
+    time: "<gold>Time, for what target will be muted"
+    reason: "<gold>Reason, by that target was muted<newline><gray>OPTIONAL</gray>"
   command:
     usage: "<gold>Usage - /lc-mute <mute/unmute> <player_name> <time_for_mute>(m/h/d) <reason> (but can be empty)"
     set_time: "You must set time - \"10 h\", \"1 m\" and by this way. h - hours, m - minutes, d - days."
     unknown_format: "You trying to use unknown time format. You must use \"10 m\" - where m - minutes."
+    global:
+      enabled: "<gold>Global mute for chat enabled. Now, no-one cannot send any message"
+      disabled: "<gold>Global mute for chat disabled. Now, everyone can send message"
   messages:
-    muted: "<red><player> has got muted for a <time> with reason <reason>"
-    yj_muted: "<red>You just muted for a <time> by <admin> with reason: <reason>"
+    muted: "<red><player> has got muted for a <time> with reason: <reset><reason>"
+    yj_muted: "<red>You just muted for a <time> by <admin> with reason: <reset><reason>"
     you_muted: "<red>You muted!"
     unmuted: "<green><player> just now been unmuted!"
     yj_unmuted: "<green>You just now unmuted!</green>"
+    not_muted: "<red><player> not muted!"
+
 
 lazychat:
+  tooltip:
+    info: "<gold>Sends information about plugin and author"
+    reload: "<gold>Reloads the plugin"
+    clear: "<gold>Clears chat"
   messages:
-    cannot_use: "<red>You <i>cannot</i> use this command!"
     usage: "<gold>Usage - /lc <reload>, <info> or <clear>."
     info:
       - "<color:#70c4ff>Lazy-Plugin \"LazyChat\"</color><newline>"
-      - "<color:#70c4ff>Author of plugin - LazyCato0o</color> (<click:open_url:'https://ru.namemc.com/profile/LazyCato0o.1'>NameMC</click>)<newline>"
-      - "<color:#70c4ff>Available on</color> <click:open_url:'https://github.com/LazyCat0/LazyChat-MC-plugin'><color:#e761ff>Github</color></click>, <click:open_url:'https://www.spigotmc.org/resources/lazychat.130059/'><color:#fff757>SpigotMC</color></click>.<newline>"
+      - "<color:#70c4ff>Author of plugin - FallLazy</color> (<click:open_url:'https://ru.namemc.com/profile/FallLazy.1'>NameMC</click>)<newline>"
+      - "<color:#70c4ff>Available on</color> <click:open_url:'https://github.com/FallLazy/LazyChat'><color:#e761ff>Github</color></click>, <click:open_url:'https://www.spigotmc.org/resources/lazychat.130059/'><color:#fff757>SpigotMC</color></click>.<newline>"
     reload:
       reloading: "<gold>Reloading..."
       success: "<green>LazyChat has successfully reloaded!</green>"
       error: "<red>LazyChat meet error(s) while reloading - <e_message>"
     cleared: "<green>All messages in chat are cleared!"
+
+books-format:
+  dialog:
+    are-u-sure: "<red><b>Are you sure?"
+    about: "If you will format your book, it will be NOT available to change after doing it!<newline>Make sure about you got copy of your book. If you sure, press button. Else, close that dialog"
+  messages:
+    are-u-sure: "<red><b>Are you sure?"
+    about: "<gray>If you will format your book, it will be <red>NOT available</red> to change after doing it!<newline>Make sure about you got copy of your book.<newline>If you sure, press the sure button, else ignore it"
+  buttons:
+    sure: "<gold>Sure"
+  command:
+    hold-not-right-item: "<red>You need to hold in your main hand writable book!"
+    success: "<green>Successfully formated your book!"
 
 other:
   ofp: "<red>Only for players <i>(or admins)</i>!"
