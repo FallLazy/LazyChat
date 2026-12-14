@@ -18,11 +18,12 @@ mute:
       enabled: "<gold>Global mute for chat enabled. Now, no-one cannot send any message"
       disabled: "<gold>Global mute for chat disabled. Now, everyone can send message"
   messages:
-    muted: "<red><player> has got muted for a <time> with reason <reason>"
-    yj_muted: "<red>You just muted for a <time> by <admin> with reason: <reason>"
+    muted: "<red><player> has got muted for a <time> with reason: <reset><reason>"
+    yj_muted: "<red>You just muted for a <time> by <admin> with reason: <reset><reason>"
     you_muted: "<red>You muted!"
     unmuted: "<green><player> just now been unmuted!"
     yj_unmuted: "<green>You just now unmuted!</green>"
+    not_muted: "<red><player> not muted!"
 
 
 lazychat:

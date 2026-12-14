@@ -18,11 +18,13 @@ mute:
       enabled: "<gold>Загальний мут тепер увімкнен. Тепер, ніхто не зможе відправляти ні одного повідомлення "
       disabled: "<gold>Загальний мут тепер вимкнен. Тепер усі можуть відправляти повідомлення"
   messages:
-    muted: "<red><player> було замучено на <time> з причини: <reason>"
-    yj_muted: "<red>Ви були замучені на <time> адміном <admin> з причини: <reason>!"
+    muted: "<red><player> було замучено на <time> з причини: <reset><reason>"
+    yj_muted: "<red>Ви були замучені на <time> адміном <admin> з причини: <reset><reason>!"
     you_muted: "<red>Вас замучено!"
     unmuted: "<green><player> був розмучений!"
     yj_unmuted: "<green>Вас розмучено!</green>"
+    not_muted: "<red><player> Не заткнутий!"
+
 
 lazychat:
   tooltip:

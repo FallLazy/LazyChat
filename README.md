@@ -15,6 +15,7 @@ LazyChat - Lightweight chat system with easy configuration and [MiniMessage](htt
 * Direct messages with [MiniMessage](https://webui.advntr.dev/) (and `/reply` command)
 * Mutes
 * Titles with [MiniMessage](https://webui.advntr.dev/)
+* Books (format-book command) and signs formatting with MiniMessage
 
 ### Want to know more? Check the [Roadmap](/ROADMAP.md)
 

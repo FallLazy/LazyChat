@@ -17,6 +17,7 @@ import io.papermc.paper.command.brigadier.argument.resolvers.selector.PlayerSele
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -84,6 +85,13 @@ public class MuteCommand {
 
         switch (action) {
             case "unmute" -> {
+                if (!muteManager.isMuted(target.getUniqueId())) {
+                    sender.sendMessage(LanguageManager.get(
+                            "mute.messages.not_muted",
+                            Placeholder.parsed("player", target.getName())
+                    ));
+                    return 0;
+                }
                 muteManager.unmute(target.getUniqueId());
                 sender.sendMessage(LanguageManager.get(
                         "mute.messages.unmuted",
@@ -130,7 +138,7 @@ public class MuteCommand {
                         Placeholder.parsed("time", timeStr),
                         Placeholder.component("reason", reason)
                 ));
-                plugin.getLogger().warning(sender.getName() + " muted " + target.getName() + " for " + timeStr + " with reason `" + reason + "`!");
+                plugin.getLogger().warning(sender.getName() + " muted " + target.getName() + " for " + timeStr + " with reason `" + PlainTextComponentSerializer.plainText().serialize(reason) + "`!");
             }
             default -> {
                 sender.sendMessage(LanguageManager.get("mute.command.usage"));
