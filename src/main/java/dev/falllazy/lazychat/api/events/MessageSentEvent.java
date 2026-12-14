@@ -1,5 +1,6 @@
 package dev.falllazy.lazychat.api.events;
 
+import dev.falllazy.lazychat.chatSystem.Chat;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
@@ -15,6 +16,7 @@ public class MessageSentEvent extends Event implements Cancellable {
     private boolean isMuted;
     private boolean cancelled;
     private Component messageContent;
+    private Chat chat;
 
     /**
      * Event, that says: "Hey, player just sent minimessage-message!"
@@ -22,11 +24,12 @@ public class MessageSentEvent extends Event implements Cancellable {
      * @param isMuted boolean • Did player muted? (can be used with other plugins with mutes/if you get problems with other plugins)
      * @param messageContent {@link Component} • Content of message.
      */
-    public MessageSentEvent(Player player, boolean isMuted, Component messageContent) {
+    public MessageSentEvent(Player player, boolean isMuted, Component messageContent, Chat chat) {
         super(true);
         this.player = player;
         this.isMuted = isMuted;
         this.messageContent = messageContent;
+        this.chat = chat;
     }
 
     @Override
@@ -59,6 +62,10 @@ public class MessageSentEvent extends Event implements Cancellable {
     public String getMessageStringContent() {
         return messageContent.toString();
     }
+    public Chat getChat() {
+        return chat;
+    }
+
     public void setPlayer(Player player) {
         this.player = player;
     }
@@ -67,5 +74,8 @@ public class MessageSentEvent extends Event implements Cancellable {
     }
     public void setMessageContent(Component messageContent) {
         this.messageContent = messageContent;
+    }
+    public void setChat(Chat chat) {
+        this.chat = chat;
     }
 }

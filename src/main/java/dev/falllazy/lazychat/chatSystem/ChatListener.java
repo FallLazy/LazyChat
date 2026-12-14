@@ -85,7 +85,7 @@ public class ChatListener implements Listener {
         Component originalMessage = event.message();
         String plainText = PlainTextComponentSerializer.plainText().serialize(originalMessage);
 
-        MessageSentEvent messageSentEvent = new MessageSentEvent(player, false, originalMessage);
+        MessageSentEvent messageSentEvent = new MessageSentEvent(player, false, originalMessage, null);
 
         if (plugin.muteManager.isMuted(player.getUniqueId())) {
             player.sendMessage(LanguageManager.get("mute.messages.you_muted"));
@@ -107,6 +107,7 @@ public class ChatListener implements Listener {
             event.setCancelled(true);
             return;
         }
+        messageSentEvent.setChat(chat);
 
         String messageContent = plainText;
         for (String prefix : chat.prefixes()) {
