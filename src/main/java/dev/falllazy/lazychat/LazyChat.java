@@ -9,7 +9,6 @@ import dev.falllazy.lazychat.chatSystem.CooldownThings;
 import dev.falllazy.lazychat.commands.brigadier.*;
 import dev.falllazy.lazychat.language.LanguageManager;
 import dev.falllazy.lazychat.mute.MuteManager;
-import dev.falllazy.lazychat.commands.*;
 import dev.falllazy.lazychat.listeners.FormatListener;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
