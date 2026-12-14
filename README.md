@@ -21,7 +21,7 @@ LazyChat - Lightweight chat system with easy configuration and [MiniMessage](htt
 ## For developers
 
 #### Important:
-project using `dev.falllazy.plugin`, not `io.github.falllazy.lazychat`. `io.github.falllazy.lazychat` is only for Maven Central
+project using `dev.falllazy.lazychat`, not `io.github.falllazy.lazychat`. `io.github.falllazy.lazychat` is only for Maven Central
 
 ### Gradle  
 Add `mavenCentral()` to your build.gradle if you don't have it:
